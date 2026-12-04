@@ -36,10 +36,13 @@ runtime, cannot collide with it.
 
 ## Getting the archive
 
-- **Prebuilt** (no Bazel): `scripts/fetch-bundle.sh <dir>` downloads the bundle published for this
-  checkout's build inputs (`scripts/bundle-id.sh`) and prints `VYGES_TCMALLOC_PREBUILT_DIR=<dir>`.
-- **From source** (default): `cargo build` runs `scripts/bundle.sh`, which needs `bazelisk` and
-  binutils.
+`cargo build` on Linux takes the first of these:
+
+1. `VYGES_TCMALLOC_PREBUILT_DIR=<dir>`, a bundle you already have (`scripts/fetch-bundle.sh <dir>`
+   downloads one).
+2. The bundle published for this checkout's build inputs (`scripts/bundle-id.sh`), downloaded and
+   checked against its SHA-256. Set `VYGES_TCMALLOC_FROM_SOURCE=1` to skip it.
+3. A build from source with `scripts/bundle.sh`, which needs `bazelisk` and binutils.
 
 ## License
 
