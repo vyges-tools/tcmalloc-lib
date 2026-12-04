@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vyges
+#
+# Builds Google's TCMalloc (github.com/google/tcmalloc, NOT gperftools, which is what distributions
+# package as "tcmalloc") for the Rust crate in this repository to link.
+#
+# ⛔ The versions below are OpenROAD's at the revision our engines are compared with, not "latest":
+# run time and memory are compared with a reference that allocates through this very source.
+# Move them when the reference moves, and only then. `tcmalloc-pin.yaml` is the record.
+
+module(
+    name = "vyges_tcmalloc",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "tcmalloc", version = "0.0.0-20250927-12f2552")
+bazel_dep(name = "abseil-cpp", version = "20260107.1")
+bazel_dep(name = "rules_cc", version = "0.2.22")
+
+# Hermetic LLVM: the compiler is part of the pin, not whatever the host has.
+bazel_dep(name = "llvm", version = "0.8.24", dev_dependency = True)
+
+register_toolchains(
+    "@llvm//toolchain:all",
+    dev_dependency = True,
+)

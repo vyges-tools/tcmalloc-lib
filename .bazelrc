@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+# Shared flags (C++ standard, -O3, no FP contraction, static archives): a synced copy of
+# vyges-tools/build-config bazel/common.bazelrc. Edit it there, then copy it here; CI checks this
+# repository against the pinned build-config tag.
+import %workspace%/build-config/common.bazelrc
+
+# One set of objects, position independent: `cc_static_library` otherwise packs each source twice
+# (with and without), and the two define the same symbols.
+build --force_pic

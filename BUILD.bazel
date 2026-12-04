@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vyges
+
+load("@rules_cc//cc:cc_static_library.bzl", "cc_static_library")
+
+# ONE archive with TCMalloc and every object it needs (Abseil). `//tcmalloc` is the target the
+# reference names as its binary's `malloc`.
+cc_static_library(
+    name = "vyges_tcmalloc",
+    deps = ["@tcmalloc//tcmalloc"],
+)

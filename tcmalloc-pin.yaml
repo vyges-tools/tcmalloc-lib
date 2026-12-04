@@ -1,0 +1,20 @@
+# vyges-tcmalloc-lib — the TCMalloc build this crate links. MODULE.bazel is what Bazel reads; this file
+# is the record of WHAT was pinned and WHY, for the provenance manifest and for a deliberate bump.
+#
+# ⛔ Follows the reference (OpenROAD), never "latest": TCMalloc has no releases, and a comparison of
+# run time or memory is only fair on the same allocator.
+tcmalloc:
+  module: "0.0.0-20250927-12f2552"   # Bazel Central Registry; github.com/google/tcmalloc at 12f2552
+  target: "@tcmalloc//tcmalloc"      # the reference's `malloc =` on Linux
+  patches: []
+transitive:
+  abseil-cpp: "20260107.1"           # the reference's
+reference:
+  openroad: f11b4276ba2389e3c7ad9791d1c9518f12453769
+toolchain:
+  bazel: "9.1.1"                     # .bazelversion (build-config)
+  llvm: "0.8.24"                     # hermetic LLVM Bazel module, the reference's
+  flags: ["-c opt", "-O3", "-ffp-contract=off", "--force_pic"]
+license:
+  tcmalloc: Apache-2.0
+  abseil-cpp: Apache-2.0
